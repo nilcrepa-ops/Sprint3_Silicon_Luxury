@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">SiliconLuxury</string>
+    <string name="nav_catalogo">Catálogo VIP</string>
+    <string name="nav_carrito">Cesta Blindada</string>
+    <string name="nav_pedidos">Historial</string>
+    <string name="nav_favoritos">Lista de Deseos</string>
+    <string name="stock_bajo">¡Últimas unidades en la cámara acorazada!</string>
+    <string name="dialog_titulo_pedido">Tramitar Envío Blindado</string>
+    <string name="dialog_hint_direccion">Dirección o coordenadas del búnker</string>
+    <string name="error_red_offline">Sin conexión con la cámara central. Puedes seguir gestionando tu cesta offline.</string>
 </resources>

@@ -1,11 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SiliconLuxury</string>
-    <string name="nav_catalogo">Catálogo VIP</string>
-    <string name="nav_carrito">Cesta Blindada</string>
-    <string name="nav_pedidos">Historial</string>
-    <string name="nav_favoritos">Lista de Deseos</string>
-    <string name="stock_bajo">¡Últimas unidades en la cámara acorazada!</string>
-    <string name="dialog_titulo_pedido">Tramitar Envío Blindado</string>
-    <string name="dialog_hint_direccion">Dirección o coordenadas del búnker</string>
-    <string name="error_red_offline">Sin conexión con la cámara central. Puedes seguir gestionando tu cesta offline.</string>
+
+    <!-- Navegación Inferior -->
+    <string name="nav_catalogo">Catálogo</string>
+    <string name="nav_carrito">Cesta</string>
+    <string name="nav_pedidos">Pedidos</string>
+    <string name="nav_favoritos">Favoritos</string>
+
+    <!-- Fragmento Catálogo -->
+    <string name="brand_header">SILICONLUXURY</string>
+    <string name="brand_tagline">Hardware de Élite &amp; Servidores de Alta Precisión</string>
+    <string name="search_hint">Buscar procesadores, GPUs, placas base…</string>
+    <string name="cat_todas">Todas</string>
+    <string name="cat_gpu">Tarjetas Gráficas</string>
+    <string name="cat_cpu">Procesadores</string>
+    <string name="cat_motherboard">Placas Base</string>
+    <string name="cat_ram">Memoria RAM</string>
+    <string name="cat_storage">Almacenamiento</string>
+    <string name="cat_case_cooling">Cajas y Refrigeración</string>
+    <string name="cat_psu">Fuentes de Alimentación</string>
+    <string name="cat_peripherals">Periféricos</string>
+    <string name="stock_available">Stock: %1$d uds.</string>
+    <string name="stock_low">¡Últimas %1$d uds.!</string>
+    <string name="stock_out">Agotado</string>
+    <string name="btn_add_to_cart">AÑADIR</string>
+    <string name="unit_format">%1$d</string>
+    <string name="empty_catalogo_title">No se encontraron componentes</string>
+    <string name="empty_catalogo_subtitle">Prueba con otra búsqueda o cambia la categoría seleccionada.</string>
+    <string name="error_catalogo_subtitle">No se pudo conectar con el servidor de catálogo.</string>
+    <string name="btn_reintentar">Reintentar</string>
+    <string name="btn_limpiar_busqueda">Limpiar búsqueda</string>
+
+    <!-- Detalle de Producto -->
+    <string name="detail_description_title">Especificaciones y Descripción</string>
+    <string name="detail_no_description">Componente certificado de alto rendimiento listo para despliegue inmediato.</string>
+    <string name="detail_add_to_cart">AÑADIR A LA CESTA</string>
+
+    <!-- Fragmento Cesta / Carrito -->
+    <string name="title_carrito">CÁMARA ACORAZADA</string>
+    <string name="subtitle_carrito_items">%1$d artículos preparados</string>
+    <string name="empty_carrito_title">Tu cámara acorazada está vacía</string>
+    <string name="empty_carrito_subtitle">Explora el catálogo para añadir hardware de élite a tu pedido.</string>
+    <string name="btn_explorar_catalogo">Explorar catálogo</string>
+    <string name="label_base_imponible">Base Imponible</string>
+    <string name="label_iva">IVA (10%)</string>
+    <string name="label_total">Total a Pagar</string>
+    <string name="btn_tramitar_pedido">TRAMITAR PEDIDO</string>
+    <string name="currency_symbol">€</string>
+    <string name="unit_subtotal">Subtotal: %1$s</string>
+    <string name="unit_price_format">%1$s / ud.</string>
+
+    <!-- Diálogo Confirmar Pedido -->
+    <string name="dialog_confirm_title">Confirmación de Envío Blindado</string>
+    <string name="dialog_confirm_subtitle">Introduce los datos del titular para autorizar la transacción de alta seguridad.</string>
+    <string name="hint_titular">Nombre y apellidos del titular</string>
+    <string name="hint_direccion">Dirección de entrega blindada</string>
+    <string name="error_titular_requerido">El nombre del titular es obligatorio.</string>
+    <string name="error_direccion_requerida">La dirección de entrega es obligatoria.</string>
+    <string name="btn_cancelar">CANCELAR</string>
+    <string name="btn_confirmar_transaccion">CONFIRMAR PEDIDO</string>
+
+    <!-- Fragmento Pedidos -->
+    <string name="title_pedidos">HISTORIAL DE TRANSACCIONES</string>
+    <string name="subtitle_pedidos">Registro técnico de órdenes confirmadas</string>
+    <string name="empty_pedidos_title">Sin transacciones registradas</string>
+    <string name="empty_pedidos_subtitle">Tus pedidos confirmados aparecerán en este registro técnico.</string>
+    <string name="order_id_format">Orden #%1$03d</string>
+    <string name="order_id_str">Orden %1$s</string>
+    <string name="order_date_label">Fecha:</string>
+    <string name="order_client_label">Titular:</string>
+    <string name="order_items_count">%1$d artículos</string>
+    <string name="order_view_detail">Ver desglose</string>
+
+    <!-- Diálogo Detalle Pedido -->
+    <string name="dialog_detail_title">Desglose Técnico de Orden</string>
+    <string name="dialog_detail_shipping">Dirección de entrega:</string>
+    <string name="dialog_detail_close">CERRAR</string>
+    <string name="line_qty_format">x%1$d</string>
+
+    <!-- Fragmento Favoritos -->
+    <string name="title_favoritos">COMPONENTES RESERVADOS</string>
+    <string name="subtitle_favoritos_count">%1$d piezas guardadas</string>
+    <string name="empty_favoritos_title">No tienes componentes favoritos</string>
+    <string name="empty_favoritos_subtitle">Guarda tus piezas de hardware preferidas para acceder rápidamente a ellas.</string>
+    <string name="btn_quitar_favorito">QUITAR</string>
+
+    <!-- Mensajes Feedback -->
+    <string name="toast_added_to_cart">Añadido a la cámara acorazada: %1$s (%2$d uds.)</string>
+    <string name="toast_removed_from_cart">Producto eliminado de la cesta</string>
+    <string name="toast_added_to_fav">Guardado en Favoritos</string>
+    <string name="toast_removed_from_fav">Eliminado de Favoritos</string>
+    <string name="toast_order_success">Pedido #%1$d confirmado con éxito</string>
+    <string name="toast_order_error">Error al procesar el pedido. Inténtalo de nuevo.</string>
+    <string name="toast_fetch_error">Error de conexión al cargar datos.</string>
+    <string name="toast_cart_empty">El carrito está vacío.</string>
 </resources>

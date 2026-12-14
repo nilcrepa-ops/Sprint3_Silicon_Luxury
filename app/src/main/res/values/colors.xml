@@ -1,5 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Paleta Tech / Hardware Moderno SiliconLuxury (Dark Slate, Titanio, Cian Eléctrico, Plata) -->
+    <color name="bg_obsidian">#0B0E14</color>
+    <color name="surface_carbon">#121721</color>
+    <color name="surface_elevated">#1A2130</color>
+    <color name="surface_highest">#222B3D</color>
+    <color name="border_titanium">#263044</color>
+    <color name="border_subtle">#1D2535</color>
+
+    <color name="accent_cyan">#38BDF8</color>
+    <color name="accent_cyan_dark">#0284C7</color>
+    <color name="accent_cyan_light">#7DD3FC</color>
+    <color name="accent_cyan_soft">#1F38BDF8</color>
+    <color name="accent_cyan_border">#4D38BDF8</color>
+    <color name="accent_cyan_ripple">#3338BDF8</color>
+    <color name="accent_silver">#CBD5E1</color>
+
+    <color name="accent_emerald_pcb">#22C55E</color>
+    <color name="accent_emerald_soft">#1A22C55E</color>
+    <color name="accent_amber">#F59E0B</color>
+    <color name="accent_amber_soft">#1AF59E0B</color>
+    <color name="accent_crimson">#F87171</color>
+    <color name="accent_crimson_soft">#1AF87171</color>
+
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_muted">#64748B</color>
+    <color name="text_on_accent">#06131F</color>
+
+    <color name="black_overlay">#B30B0E14</color>
+    <color name="transparent">#00000000</color>
 </resources>

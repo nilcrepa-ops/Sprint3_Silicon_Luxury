@@ -4,9 +4,6 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-/**
- * Cuerpo JSON enviado en la petición POST crear_pedido.php.
- */
 public class PedidoRequest {
 
     @SerializedName("cliente_nombre")

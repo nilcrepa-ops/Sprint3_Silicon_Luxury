@@ -4,9 +4,6 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
-/**
- * Gestor de la base de datos local SQLite (carrito_local y favoritos_local).
- */
 public class FreshMarketDbHelper extends SQLiteOpenHelper {
 
     public static final String DATABASE_NAME = "freshmarket_local.db";

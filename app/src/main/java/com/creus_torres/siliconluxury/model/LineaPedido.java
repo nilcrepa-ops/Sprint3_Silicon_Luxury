@@ -2,9 +2,6 @@ package com.creus_torres.siliconluxury.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/**
- * Modelo que representa una línea de producto dentro de un pedido (POST y GET).
- */
 public class LineaPedido {
 
     @SerializedName("id")
@@ -28,9 +25,6 @@ public class LineaPedido {
     public LineaPedido() {
     }
 
-    /**
-     * Constructor utilizado al enviar un pedido nuevo mediante POST crear_pedido.php.
-     */
     public LineaPedido(int productoId, int cantidad, double precioUnitario) {
         this.productoId = productoId;
         this.cantidad = cantidad;

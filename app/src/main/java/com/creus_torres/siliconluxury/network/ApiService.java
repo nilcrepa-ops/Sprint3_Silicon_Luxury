@@ -11,9 +11,6 @@ import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.Query;
 
-/**
- * Definición de los endpoints REST de la API PHP con Retrofit.
- */
 public interface ApiService {
 
     @GET("productos.php")

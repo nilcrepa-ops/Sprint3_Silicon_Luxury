@@ -1,113 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/surface_elevated"
-    android:orientation="vertical"
-    android:padding="20dp">
+    app:cardBackgroundColor="@color/surface_elevated"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/border_titanium"
+    app:strokeWidth="1dp">
 
-    <!-- Header con Icono de Seguridad -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:padding="22dp">
 
-        <ImageView
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_shield_truck" />
+        <!-- Header con Icono de Seguridad -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_icon_circle">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_shield_truck" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-bold"
+                android:text="@string/dialog_confirm_title"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp" />
+        </LinearLayout>
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:fontFamily="sans-serif-bold"
-            android:text="@string/dialog_confirm_title"
-            android:textColor="@color/accent_champagne_gold"
-            android:textSize="16sp" />
-    </LinearLayout>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:text="@string/dialog_confirm_subtitle"
-        android:textColor="@color/text_secondary"
-        android:textSize="12sp" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginVertical="12dp"
-        android:background="@color/border_titanium" />
-
-    <!-- Campo Nombre del Titular -->
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/til_titular_pedido"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/hint_titular"
-        app:boxStrokeColor="@color/accent_champagne_gold"
-        app:hintTextColor="@color/accent_champagne_gold">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/et_titular_pedido"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="textPersonName|textCapWords"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp" />
-    </com.google.android.material.textfield.TextInputLayout>
+            android:layout_marginTop="10dp"
+            android:lineSpacingMultiplier="1.15"
+            android:text="@string/dialog_confirm_subtitle"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
 
-    <!-- Campo Dirección de Entrega Blindada -->
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/til_direccion_pedido"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:hint="@string/hint_direccion"
-        app:boxStrokeColor="@color/accent_champagne_gold"
-        app:hintTextColor="@color/accent_champagne_gold">
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="16dp"
+            android:background="@color/border_titanium" />
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/et_direccion_pedido"
+        <!-- Campo Nombre del Titular -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_titular_pedido"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="textPostalAddress|textMultiLine"
-            android:minLines="2"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp" />
-    </com.google.android.material.textfield.TextInputLayout>
+            android:hint="@string/hint_titular"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxStrokeColor="@color/accent_cyan"
+            app:hintTextColor="@color/accent_cyan">
 
-    <!-- Botones de Acción -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:gravity="end"
-        android:orientation="horizontal">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_titular_pedido"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPersonName|textCapWords"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_cancelar_pedido"
-            style="@style/Widget.SiliconLuxury.Button.Outlined"
-            android:layout_width="wrap_content"
+        <!-- Campo Dirección de Entrega Blindada -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_direccion_pedido"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:text="@string/btn_cancelar"
-            android:textSize="12sp" />
+            android:layout_marginTop="12dp"
+            android:hint="@string/hint_direccion"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxStrokeColor="@color/accent_cyan"
+            app:hintTextColor="@color/accent_cyan">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_confirmar_pedido"
-            style="@style/Widget.SiliconLuxury.Button.Gold"
-            android:layout_width="wrap_content"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_direccion_pedido"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPostalAddress|textMultiLine"
+                android:minLines="2"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Botones de Acción -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/btn_confirmar_transaccion"
-            android:textSize="12sp" />
+            android:layout_marginTop="20dp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cancelar_pedido"
+                style="@style/Widget.SiliconLuxury.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginEnd="10dp"
+                android:text="@string/btn_cancelar"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_confirmar_pedido"
+                style="@style/Widget.SiliconLuxury.Button.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:text="@string/btn_confirmar_transaccion"
+                android:textSize="12sp" />
+        </LinearLayout>
+
     </LinearLayout>
 
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

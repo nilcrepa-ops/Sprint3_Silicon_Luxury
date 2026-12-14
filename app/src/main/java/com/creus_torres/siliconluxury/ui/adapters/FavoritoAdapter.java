@@ -80,7 +80,9 @@ public class FavoritoAdapter extends RecyclerView.Adapter<FavoritoAdapter.Favori
         public void bind(Producto producto) {
             Context context = itemView.getContext();
 
-            tvCategoria.setText(producto.getCategoria() != null ? producto.getCategoria().toUpperCase(Locale.ROOT) : "");
+            String categoria = producto.getCategoria() != null ? producto.getCategoria().toUpperCase(Locale.ROOT) : "";
+            tvCategoria.setText(categoria);
+            tvCategoria.setVisibility(TextUtils.isEmpty(categoria) ? View.GONE : View.VISIBLE);
             tvNombre.setText(producto.getNombre());
 
             String precioFormateado = String.format(Locale.GERMANY, "%,.2f €", producto.getPrecio());

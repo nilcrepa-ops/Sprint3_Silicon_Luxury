@@ -1,6 +1,8 @@
 package com.creus_torres.siliconluxury;
 
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,6 +22,7 @@ import com.creus_torres.siliconluxury.ui.fragments.FavoritosFragment;
 import com.creus_torres.siliconluxury.ui.fragments.PedidosFragment;
 import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.snackbar.Snackbar;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -29,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String TAG_FAVORITOS = "TAG_FAVORITOS";
 
     private BottomNavigationView bottomNavigationView;
+    private View fragmentContainer;
     private LocalDao localDao;
 
     private Fragment fragmentCatalogo;
@@ -46,6 +50,7 @@ public class MainActivity extends AppCompatActivity {
 
         localDao = new LocalDao(this);
         bottomNavigationView = findViewById(R.id.bottom_navigation);
+        fragmentContainer = findViewById(R.id.fragment_container);
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -97,7 +102,6 @@ public class MainActivity extends AppCompatActivity {
             ft.add(R.id.fragment_container, fragmentFavoritos, TAG_FAVORITOS).hide(fragmentFavoritos);
         }
 
-        // Asegurar que solo la pestaña activa sea visible
         showFragmentByTag(ft, activeTag);
         ft.commit();
     }
@@ -127,16 +131,19 @@ public class MainActivity extends AppCompatActivity {
     private void switchFragment(String targetTag) {
         FragmentManager fm = getSupportFragmentManager();
         FragmentTransaction ft = fm.beginTransaction();
+        ft.setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out);
         showFragmentByTag(ft, targetTag);
         ft.commit();
         activeTag = targetTag;
+        notificarFragmentoActivo(targetTag);
     }
 
     private void showFragmentByTag(FragmentTransaction ft, String targetTag) {
-        Fragment fCatalogo = getSupportFragmentManager().findFragmentByTag(TAG_CATALOGO);
-        Fragment fCarrito = getSupportFragmentManager().findFragmentByTag(TAG_CARRITO);
-        Fragment fPedidos = getSupportFragmentManager().findFragmentByTag(TAG_PEDIDOS);
-        Fragment fFavoritos = getSupportFragmentManager().findFragmentByTag(TAG_FAVORITOS);
+        FragmentManager fm = getSupportFragmentManager();
+        Fragment fCatalogo = fm.findFragmentByTag(TAG_CATALOGO);
+        Fragment fCarrito = fm.findFragmentByTag(TAG_CARRITO);
+        Fragment fPedidos = fm.findFragmentByTag(TAG_PEDIDOS);
+        Fragment fFavoritos = fm.findFragmentByTag(TAG_FAVORITOS);
 
         if (fCatalogo != null) ft.hide(fCatalogo);
         if (fCarrito != null) ft.hide(fCarrito);
@@ -154,15 +161,54 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void notificarFragmentoActivo(String targetTag) {
+        FragmentManager fm = getSupportFragmentManager();
+        if (TAG_CATALOGO.equals(targetTag)) {
+            Fragment f = fm.findFragmentByTag(TAG_CATALOGO);
+            if (f instanceof CatalogoFragment && f.isAdded()) {
+                ((CatalogoFragment) f).refrescarFavoritos();
+            }
+        } else if (TAG_CARRITO.equals(targetTag)) {
+            Fragment f = fm.findFragmentByTag(TAG_CARRITO);
+            if (f instanceof CarritoFragment && f.isAdded()) {
+                ((CarritoFragment) f).recargarCarrito();
+            }
+        } else if (TAG_PEDIDOS.equals(targetTag)) {
+            Fragment f = fm.findFragmentByTag(TAG_PEDIDOS);
+            if (f instanceof PedidosFragment && f.isAdded()) {
+                ((PedidosFragment) f).recargarPedidos();
+            }
+        } else if (TAG_FAVORITOS.equals(targetTag)) {
+            Fragment f = fm.findFragmentByTag(TAG_FAVORITOS);
+            if (f instanceof FavoritosFragment && f.isAdded()) {
+                ((FavoritosFragment) f).recargarFavoritos();
+            }
+        }
+    }
+
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString("ACTIVE_TAG", activeTag);
     }
 
-    /**
-     * Actualiza dinámicamente el Badge numérico de la pestaña Carrito con el total de artículos en SQLite.
-     */
+    public void navegarACatalogo() {
+        if (bottomNavigationView != null) {
+            bottomNavigationView.setSelectedItemId(R.id.nav_catalogo);
+        }
+    }
+
+    public void mostrarSnackbar(String mensaje) {
+        if (TextUtils.isEmpty(mensaje) || fragmentContainer == null) return;
+        Snackbar snackbar = Snackbar.make(fragmentContainer, mensaje, Snackbar.LENGTH_SHORT);
+        if (bottomNavigationView != null) {
+            snackbar.setAnchorView(bottomNavigationView);
+        }
+        snackbar.setBackgroundTint(ContextCompat.getColor(this, R.color.surface_highest));
+        snackbar.setTextColor(ContextCompat.getColor(this, R.color.text_primary));
+        snackbar.show();
+    }
+
     public void actualizarBadgeCarrito() {
         if (bottomNavigationView == null || localDao == null) return;
 
@@ -171,8 +217,8 @@ public class MainActivity extends AppCompatActivity {
             BadgeDrawable badge = bottomNavigationView.getOrCreateBadge(R.id.nav_carrito);
             badge.setVisible(true);
             badge.setNumber(totalArticulos);
-            badge.setBackgroundColor(ContextCompat.getColor(this, R.color.accent_champagne_gold));
-            badge.setBadgeTextColor(ContextCompat.getColor(this, R.color.text_on_gold));
+            badge.setBackgroundColor(ContextCompat.getColor(this, R.color.accent_cyan));
+            badge.setBadgeTextColor(ContextCompat.getColor(this, R.color.text_on_accent));
         } else {
             bottomNavigationView.removeBadge(R.id.nav_carrito);
         }

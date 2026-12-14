@@ -5,12 +5,13 @@
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingVertical="6dp">
+    android:paddingVertical="7dp">
 
     <!-- Nombre del Componente y Cantidad -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -29,9 +30,10 @@
             android:id="@+id/tv_linea_unitario"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
             android:fontFeatureSettings="tnum"
             android:textColor="@color/text_secondary"
-            android:textSize="11sp"
+            android:textSize="12sp"
             tools:text="3.850,00 € x2" />
     </LinearLayout>
 
@@ -41,7 +43,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFeatureSettings="tnum"
-        android:textColor="@color/accent_champagne_gold"
+        android:fontFamily="sans-serif-bold"
+        android:textColor="@color/accent_cyan"
         android:textSize="14sp"
         android:textStyle="bold"
         tools:text="7.700,00 €" />

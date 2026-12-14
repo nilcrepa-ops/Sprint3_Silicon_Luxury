@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -17,6 +18,7 @@ import com.creus_torres.siliconluxury.R;
 import com.creus_torres.siliconluxury.database.LocalDao;
 import com.creus_torres.siliconluxury.model.Producto;
 import com.creus_torres.siliconluxury.ui.adapters.FavoritoAdapter;
+import com.google.android.material.button.MaterialButton;
 
 import java.util.List;
 
@@ -24,12 +26,13 @@ public class FavoritosFragment extends Fragment implements FavoritoAdapter.OnFav
 
     private RecyclerView rvFavoritos;
     private View layoutEmpty;
+    private TextView tvSubtitulo;
+    private MaterialButton btnExplorarCatalogo;
 
     private FavoritoAdapter adapter;
     private LocalDao localDao;
 
     public FavoritosFragment() {
-        // Required empty public constructor
     }
 
     @Nullable
@@ -46,15 +49,23 @@ public class FavoritosFragment extends Fragment implements FavoritoAdapter.OnFav
 
         rvFavoritos = view.findViewById(R.id.rv_favoritos);
         layoutEmpty = view.findViewById(R.id.layout_empty_favoritos);
+        tvSubtitulo = view.findViewById(R.id.tv_favoritos_subtitulo);
+        btnExplorarCatalogo = view.findViewById(R.id.btn_explorar_desde_favoritos);
+
+        btnExplorarCatalogo.setOnClickListener(v -> {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).navegarACatalogo();
+            }
+        });
 
         setupRecyclerView();
-        cargarFavoritos();
+        recargarFavoritos();
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        cargarFavoritos();
+        recargarFavoritos();
     }
 
     private void setupRecyclerView() {
@@ -63,8 +74,8 @@ public class FavoritosFragment extends Fragment implements FavoritoAdapter.OnFav
         rvFavoritos.setAdapter(adapter);
     }
 
-    private void cargarFavoritos() {
-        if (localDao == null) return;
+    public void recargarFavoritos() {
+        if (localDao == null || !isAdded()) return;
 
         List<Producto> favs = localDao.obtenerFavoritos();
         adapter.setFavoritos(favs);
@@ -72,9 +83,20 @@ public class FavoritosFragment extends Fragment implements FavoritoAdapter.OnFav
         if (favs.isEmpty()) {
             layoutEmpty.setVisibility(View.VISIBLE);
             rvFavoritos.setVisibility(View.GONE);
+            tvSubtitulo.setVisibility(View.GONE);
         } else {
             layoutEmpty.setVisibility(View.GONE);
             rvFavoritos.setVisibility(View.VISIBLE);
+            tvSubtitulo.setText(getString(R.string.subtitle_favoritos_count, favs.size()));
+            tvSubtitulo.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void mostrarFeedback(String mensaje) {
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity()).mostrarSnackbar(mensaje);
+        } else if (isAdded()) {
+            Toast.makeText(requireContext(), mensaje, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -83,8 +105,8 @@ public class FavoritosFragment extends Fragment implements FavoritoAdapter.OnFav
         if (producto == null) return;
 
         localDao.toggleFavorito(producto);
-        Toast.makeText(requireContext(), R.string.toast_removed_from_fav, Toast.LENGTH_SHORT).show();
-        cargarFavoritos();
+        mostrarFeedback(getString(R.string.toast_removed_from_fav));
+        recargarFavoritos();
     }
 
     @Override
@@ -92,9 +114,7 @@ public class FavoritosFragment extends Fragment implements FavoritoAdapter.OnFav
         if (producto == null) return;
 
         localDao.agregarOActualizarCarrito(producto, 1);
-        Toast.makeText(requireContext(),
-                getString(R.string.toast_added_to_cart, producto.getNombre(), 1),
-                Toast.LENGTH_SHORT).show();
+        mostrarFeedback(getString(R.string.toast_added_to_cart, producto.getNombre(), 1));
 
         if (getActivity() instanceof MainActivity) {
             ((MainActivity) getActivity()).actualizarBadgeCarrito();

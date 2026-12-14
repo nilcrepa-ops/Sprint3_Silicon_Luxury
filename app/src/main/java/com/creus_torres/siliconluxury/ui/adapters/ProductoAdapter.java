@@ -1,7 +1,6 @@
 package com.creus_torres.siliconluxury.ui.adapters;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -30,6 +29,7 @@ import java.util.Set;
 public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.ProductoViewHolder> {
 
     public interface OnProductoClickListener {
+        void onProductoClick(Producto producto);
         void onAddToCart(Producto producto, int cantidad);
         void onFavoriteToggle(Producto producto);
     }
@@ -102,30 +102,32 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
         public void bind(Producto producto) {
             Context context = itemView.getContext();
 
-            tvCategoria.setText(producto.getCategoria() != null ? producto.getCategoria().toUpperCase(Locale.ROOT) : "");
+            String categoria = producto.getCategoria() != null ? producto.getCategoria().toUpperCase(Locale.ROOT) : "";
+            tvCategoria.setText(categoria);
+            tvCategoria.setVisibility(TextUtils.isEmpty(categoria) ? View.GONE : View.VISIBLE);
             tvNombre.setText(producto.getNombre());
 
-            // Stock
             int stock = producto.getStock();
             if (stock <= 0) {
                 tvStock.setText(R.string.stock_out);
                 tvStock.setTextColor(ContextCompat.getColor(context, R.color.accent_crimson));
                 btnAddCarrito.setEnabled(false);
+                btnAddCarrito.setAlpha(0.5f);
             } else if (stock <= 3) {
                 tvStock.setText(context.getString(R.string.stock_low, stock));
-                tvStock.setTextColor(ContextCompat.getColor(context, R.color.accent_crimson));
+                tvStock.setTextColor(ContextCompat.getColor(context, R.color.accent_amber));
                 btnAddCarrito.setEnabled(true);
+                btnAddCarrito.setAlpha(1.0f);
             } else {
                 tvStock.setText(context.getString(R.string.stock_available, stock));
                 tvStock.setTextColor(ContextCompat.getColor(context, R.color.accent_emerald_pcb));
                 btnAddCarrito.setEnabled(true);
+                btnAddCarrito.setAlpha(1.0f);
             }
 
-            // Precio
             String precioFormateado = String.format(Locale.GERMANY, "%,.2f €", producto.getPrecio());
             tvPrecio.setText(precioFormateado);
 
-            // Favorito status
             boolean esFav = favoritosIds.contains(producto.getId());
             ibFavorito.setImageResource(esFav ? R.drawable.ic_favorite_active : R.drawable.ic_favorite_inactive);
             ibFavorito.setOnClickListener(v -> {
@@ -134,7 +136,6 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
                 }
             });
 
-            // Imagen con Glide
             if (!TextUtils.isEmpty(producto.getImagenUrl())) {
                 Glide.with(context)
                         .load(producto.getImagenUrl())
@@ -146,8 +147,11 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
                 ivProducto.setImageResource(R.drawable.ic_image_placeholder);
             }
 
-            // Cantidad elegida
             int cantidadActual = cantidadesSeleccionadas.getOrDefault(producto.getId(), 1);
+            if (stock > 0 && cantidadActual > stock) {
+                cantidadActual = stock;
+                cantidadesSeleccionadas.put(producto.getId(), cantidadActual);
+            }
             tvCantidadSelector.setText(String.valueOf(cantidadActual));
 
             btnDecrementar.setOnClickListener(v -> {
@@ -172,6 +176,12 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
                 int cant = cantidadesSeleccionadas.getOrDefault(producto.getId(), 1);
                 if (listener != null) {
                     listener.onAddToCart(producto, cant);
+                }
+            });
+
+            itemView.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onProductoClick(producto);
                 }
             });
         }

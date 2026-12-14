@@ -1,13 +1,15 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme exclusive Dark Mode (Material Design 3) -->
+    <!-- Base application theme Tech Dark Mode (Material Design 3) -->
     <style name="Base.Theme.SiliconLuxury" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/accent_champagne_gold</item>
-        <item name="colorOnPrimary">@color/text_on_gold</item>
-        <item name="colorPrimaryContainer">@color/surface_elevated</item>
-        <item name="colorOnPrimaryContainer">@color/accent_champagne_gold</item>
+        <item name="colorPrimary">@color/accent_cyan</item>
+        <item name="colorOnPrimary">@color/text_on_accent</item>
+        <item name="colorPrimaryContainer">@color/accent_cyan_soft</item>
+        <item name="colorOnPrimaryContainer">@color/accent_cyan_light</item>
 
-        <item name="colorSecondary">@color/accent_emerald_pcb</item>
-        <item name="colorOnSecondary">@color/bg_obsidian</item>
+        <item name="colorSecondary">@color/accent_silver</item>
+        <item name="colorOnSecondary">@color/text_on_accent</item>
+        <item name="colorSecondaryContainer">@color/accent_cyan_soft</item>
+        <item name="colorOnSecondaryContainer">@color/accent_cyan</item>
 
         <item name="colorError">@color/accent_crimson</item>
 
@@ -16,6 +18,7 @@
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorSurfaceVariant">@color/surface_elevated</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/border_titanium</item>
 
         <item name="android:statusBarColor">@color/bg_obsidian</item>
         <item name="android:navigationBarColor">@color/surface_carbon</item>
@@ -24,7 +27,7 @@
 
         <!-- Material Components styling override -->
         <item name="materialCardViewStyle">@style/Widget.SiliconLuxury.CardView</item>
-        <item name="materialButtonStyle">@style/Widget.SiliconLuxury.Button.Gold</item>
+        <item name="materialButtonStyle">@style/Widget.SiliconLuxury.Button.Primary</item>
         <item name="chipStyle">@style/Widget.SiliconLuxury.Chip</item>
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.SiliconLuxury.BottomSheetDialog</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.SiliconLuxury.MaterialAlertDialog</item>
@@ -32,40 +35,73 @@
 
     <style name="Theme.SiliconLuxury" parent="Base.Theme.SiliconLuxury" />
 
-    <!-- Estilos específicos de componentes SiliconLuxury -->
+    <!-- Tarjetas modernas con bordes suaves y trazo sutil -->
     <style name="Widget.SiliconLuxury.CardView" parent="Widget.Material3.CardView.Filled">
         <item name="cardBackgroundColor">@color/surface_carbon</item>
         <item name="strokeColor">@color/border_titanium</item>
         <item name="strokeWidth">1dp</item>
-        <item name="cardCornerRadius">8dp</item>
+        <item name="cardCornerRadius">14dp</item>
         <item name="cardElevation">0dp</item>
     </style>
 
-    <style name="Widget.SiliconLuxury.Button.Gold" parent="Widget.Material3.Button">
-        <item name="backgroundTint">@color/accent_champagne_gold</item>
-        <item name="android:textColor">@color/text_on_gold</item>
+    <!-- Botón principal Tech Cian -->
+    <style name="Widget.SiliconLuxury.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/accent_cyan</item>
+        <item name="android:textColor">@color/text_on_accent</item>
         <item name="android:textStyle">bold</item>
-        <item name="cornerRadius">4dp</item>
-        <item name="rippleColor">@color/gold_ripple</item>
+        <item name="android:letterSpacing">0.03</item>
+        <item name="cornerRadius">10dp</item>
+        <item name="rippleColor">@color/accent_cyan_ripple</item>
     </style>
 
+    <!-- Botón secundario Outlined -->
     <style name="Widget.SiliconLuxury.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="strokeColor">@color/border_titanium</item>
         <item name="strokeWidth">1dp</item>
         <item name="android:textColor">@color/text_primary</item>
-        <item name="cornerRadius">4dp</item>
+        <item name="cornerRadius">10dp</item>
+        <item name="rippleColor">@color/accent_cyan_ripple</item>
     </style>
 
+    <!-- Botón tonal sutil para estados vacíos / acciones secundarias -->
+    <style name="Widget.SiliconLuxury.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">@color/accent_cyan_soft</item>
+        <item name="android:textColor">@color/accent_cyan_light</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">10dp</item>
+        <item name="rippleColor">@color/accent_cyan_ripple</item>
+    </style>
+
+    <!-- Chips de categoría Material 3 pill reales -->
     <style name="Widget.SiliconLuxury.Chip" parent="Widget.Material3.Chip.Filter">
-        <item name="chipBackgroundColor">@drawable/bg_chip_state</item>
-        <item name="android:textColor">@drawable/bg_chip_text_color</item>
-        <item name="chipStrokeColor">@null</item>
-        <item name="chipStrokeWidth">0dp</item>
-        <item name="chipCornerRadius">6dp</item>
+        <item name="chipBackgroundColor">@color/chip_bg_color</item>
+        <item name="chipStrokeColor">@color/chip_stroke_color</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/chip_text_color</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="chipMinHeight">36dp</item>
         <item name="chipIconVisible">false</item>
         <item name="checkedIconVisible">false</item>
+        <item name="rippleColor">@color/accent_cyan_ripple</item>
     </style>
 
+    <!-- Imágenes redondeadas con ShapeableImageView -->
+    <style name="ShapeAppearance.SiliconLuxury.Thumbnail" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
+    <style name="ShapeAppearance.SiliconLuxury.MediaLarge" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <!-- Indicador activo moderno para BottomNavigationView -->
+    <style name="Widget.SiliconLuxury.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/accent_cyan_soft</item>
+    </style>
+
+    <!-- BottomSheet redondeado -->
     <style name="ThemeOverlay.SiliconLuxury.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.SiliconLuxury.BottomSheet</item>
     </style>
@@ -76,12 +112,13 @@
     </style>
 
     <style name="ShapeAppearance.SiliconLuxury.BottomSheet" parent="ShapeAppearance.Material3.LargeComponent">
-        <item name="cornerSizeTopLeft">12dp</item>
-        <item name="cornerSizeTopRight">12dp</item>
+        <item name="cornerSizeTopLeft">20dp</item>
+        <item name="cornerSizeTopRight">20dp</item>
         <item name="cornerSizeBottomLeft">0dp</item>
         <item name="cornerSizeBottomRight">0dp</item>
     </style>
 
+    <!-- AlertDialog redondeado -->
     <style name="ThemeOverlay.SiliconLuxury.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorSurface">@color/surface_elevated</item>
         <item name="colorOnSurface">@color/text_primary</item>
@@ -89,6 +126,6 @@
     </style>
 
     <style name="ShapeAppearance.SiliconLuxury.Dialog" parent="ShapeAppearance.Material3.MediumComponent">
-        <item name="cornerSize">8dp</item>
+        <item name="cornerSize">18dp</item>
     </style>
 </resources>

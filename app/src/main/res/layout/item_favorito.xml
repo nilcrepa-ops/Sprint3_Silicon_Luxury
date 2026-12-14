@@ -4,9 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginVertical="6dp"
+    android:layout_marginVertical="5dp"
     app:cardBackgroundColor="@color/surface_carbon"
-    app:cardCornerRadius="8dp"
+    app:cardCornerRadius="14dp"
     app:cardElevation="0dp"
     app:strokeColor="@color/border_titanium"
     app:strokeWidth="1dp">
@@ -14,32 +14,42 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="12dp">
+        android:padding="14dp">
 
-        <!-- Imagen del Producto -->
-        <ImageView
+        <!-- Imagen redondeada del Producto -->
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/iv_favorito"
-            android:layout_width="80dp"
-            android:layout_height="80dp"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
             android:background="@color/surface_elevated"
             android:contentDescription="@null"
             android:scaleType="centerCrop"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.0"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.SiliconLuxury.Thumbnail"
             tools:src="@drawable/ic_image_placeholder" />
 
-        <!-- Categoría -->
+        <!-- Badge de Categoría -->
         <TextView
             android:id="@+id/tv_categoria_favorito"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="14dp"
+            android:background="@drawable/bg_pill_badge"
+            android:ellipsize="end"
             android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.05"
+            android:maxLines="1"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp"
             android:textAllCaps="true"
-            android:textColor="@color/accent_champagne_gold"
+            android:textColor="@color/accent_cyan"
             android:textSize="10sp"
+            app:layout_constrainedWidth="true"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toEndOf="@id/iv_favorito"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="PROCESADORES" />
@@ -49,13 +59,14 @@
             android:id="@+id/tv_nombre_favorito"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginTop="2dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="6dp"
             android:ellipsize="end"
             android:fontFamily="sans-serif-medium"
+            android:lineSpacingMultiplier="1.1"
             android:maxLines="2"
             android:textColor="@color/text_primary"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/iv_favorito"
@@ -67,12 +78,12 @@
             android:id="@+id/tv_precio_favorito"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginTop="4dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="6dp"
             android:fontFeatureSettings="tnum"
             android:fontFamily="sans-serif-black"
-            android:textColor="@color/accent_champagne_gold"
-            android:textSize="15sp"
+            android:textColor="@color/accent_cyan"
+            android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@id/iv_favorito"
             app:layout_constraintTop_toBottomOf="@id/tv_nombre_favorito"
@@ -81,9 +92,9 @@
         <!-- Botones de Acción (Quitar y Añadir) -->
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="32dp"
-            android:layout_marginStart="12dp"
-            android:layout_marginTop="6dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="10dp"
             android:gravity="end|center_vertical"
             android:orientation="horizontal"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -99,18 +110,18 @@
                 android:layout_marginEnd="8dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:paddingHorizontal="10dp"
+                android:paddingHorizontal="14dp"
                 android:text="@string/btn_quitar_favorito"
                 android:textSize="11sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_add_favorito_carrito"
-                style="@style/Widget.SiliconLuxury.Button.Gold"
+                style="@style/Widget.SiliconLuxury.Button.Primary"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:paddingHorizontal="12dp"
+                android:paddingHorizontal="16dp"
                 android:text="@string/btn_add_to_cart"
                 android:textSize="11sp" />
         </LinearLayout>

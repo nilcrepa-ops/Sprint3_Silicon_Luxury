@@ -2,7 +2,11 @@ package com.creus_torres.siliconluxury.model;
 
 import com.google.gson.annotations.SerializedName;
 
-public class Producto {
+import java.io.Serializable;
+
+public class Producto implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @SerializedName("id")
     private int id;

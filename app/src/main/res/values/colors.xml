@@ -1,24 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Paleta de Colores Exclusiva SiliconLuxury (Obsidiana, Titanio, Oro Champagne) -->
-    <color name="bg_obsidian">#0B0C0E</color>
-    <color name="surface_carbon">#15171B</color>
-    <color name="border_titanium">#262A32</color>
-    <color name="surface_elevated">#1E2128</color>
+    <!-- Paleta Tech / Hardware Moderno SiliconLuxury (Dark Slate, Titanio, Cian Eléctrico, Plata) -->
+    <color name="bg_obsidian">#0B0E14</color>
+    <color name="surface_carbon">#121721</color>
+    <color name="surface_elevated">#1A2130</color>
+    <color name="surface_highest">#222B3D</color>
+    <color name="border_titanium">#263044</color>
+    <color name="border_subtle">#1D2535</color>
 
-    <color name="accent_champagne_gold">#D4AF37</color>
-    <color name="accent_champagne_gold_dark">#B89327</color>
-    <color name="accent_champagne_gold_light">#E6C865</color>
-    <color name="accent_emerald_pcb">#10B981</color>
-    <color name="accent_crimson">#EF4444</color>
+    <color name="accent_cyan">#38BDF8</color>
+    <color name="accent_cyan_dark">#0284C7</color>
+    <color name="accent_cyan_light">#7DD3FC</color>
+    <color name="accent_cyan_soft">#1F38BDF8</color>
+    <color name="accent_cyan_border">#4D38BDF8</color>
+    <color name="accent_cyan_ripple">#3338BDF8</color>
+    <color name="accent_silver">#CBD5E1</color>
 
-    <color name="text_primary">#F3F4F6</color>
-    <color name="text_secondary">#9CA3AF</color>
-    <color name="text_on_gold">#0B0C0E</color>
+    <color name="accent_emerald_pcb">#22C55E</color>
+    <color name="accent_emerald_soft">#1A22C55E</color>
+    <color name="accent_amber">#F59E0B</color>
+    <color name="accent_amber_soft">#1AF59E0B</color>
+    <color name="accent_crimson">#F87171</color>
+    <color name="accent_crimson_soft">#1AF87171</color>
 
-    <!-- Transparencias y RIPPLES -->
-    <color name="gold_ripple">#33D4AF37</color>
-    <color name="black_overlay">#B30B0C0E</color>
-    <color name="chip_stroke_unselected">#262A32</color>
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_muted">#64748B</color>
+    <color name="text_on_accent">#06131F</color>
+
+    <color name="black_overlay">#B30B0E14</color>
     <color name="transparent">#00000000</color>
 </resources>

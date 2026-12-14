@@ -1,16 +1,25 @@
 package com.creus_torres.siliconluxury.ui.fragments;
 
+import android.content.Context;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -22,6 +31,7 @@ import com.creus_torres.siliconluxury.model.Producto;
 import com.creus_torres.siliconluxury.model.RespuestaProductos;
 import com.creus_torres.siliconluxury.network.RetrofitClient;
 import com.creus_torres.siliconluxury.ui.adapters.ProductoAdapter;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 
@@ -33,22 +43,33 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class CatalogoFragment extends Fragment implements ProductoAdapter.OnProductoClickListener {
+public class CatalogoFragment extends Fragment implements
+        ProductoAdapter.OnProductoClickListener,
+        DetalleProductoBottomSheetDialog.OnDetalleProductoListener {
 
-    private SearchView searchView;
+    private static final long SEARCH_DEBOUNCE_MS = 350L;
+
+    private EditText etBuscar;
+    private ImageButton btnLimpiarBusqueda;
+    private ImageButton btnRefrescar;
     private ChipGroup chipGroupCategorias;
     private RecyclerView rvProductos;
     private ProgressBar pbLoading;
     private View layoutEmpty;
+    private TextView tvEmptyTitle;
+    private TextView tvEmptySubtitle;
+    private MaterialButton btnEmptyAction;
 
     private ProductoAdapter adapter;
     private LocalDao localDao;
 
     private String categoriaSeleccionada = null; // null = Todas
     private String textoBusqueda = "";
+    private final Handler searchHandler = new Handler(Looper.getMainLooper());
+    private Runnable pendingSearchRunnable;
+    private Call<RespuestaProductos> currentCall;
 
     public CatalogoFragment() {
-        // Required empty public constructor
     }
 
     @Nullable
@@ -63,15 +84,21 @@ public class CatalogoFragment extends Fragment implements ProductoAdapter.OnProd
 
         localDao = new LocalDao(requireContext());
 
-        searchView = view.findViewById(R.id.search_view_productos);
+        etBuscar = view.findViewById(R.id.et_buscar_productos);
+        btnLimpiarBusqueda = view.findViewById(R.id.btn_limpiar_busqueda);
+        btnRefrescar = view.findViewById(R.id.btn_refrescar_catalogo);
         chipGroupCategorias = view.findViewById(R.id.chip_group_categorias);
         rvProductos = view.findViewById(R.id.rv_productos);
         pbLoading = view.findViewById(R.id.pb_loading_catalogo);
         layoutEmpty = view.findViewById(R.id.layout_empty_catalogo);
+        tvEmptyTitle = view.findViewById(R.id.tv_empty_catalogo_title);
+        tvEmptySubtitle = view.findViewById(R.id.tv_empty_catalogo_subtitle);
+        btnEmptyAction = view.findViewById(R.id.btn_accion_empty_catalogo);
 
         setupRecyclerView();
-        setupSearchView();
+        setupSearchBar();
         setupChipGroup();
+        btnRefrescar.setOnClickListener(v -> cargarProductos());
 
         cargarProductos();
     }
@@ -79,7 +106,25 @@ public class CatalogoFragment extends Fragment implements ProductoAdapter.OnProd
     @Override
     public void onResume() {
         super.onResume();
-        actualizarFavoritos();
+        refrescarFavoritos();
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (pendingSearchRunnable != null) {
+            searchHandler.removeCallbacks(pendingSearchRunnable);
+        }
+        if (currentCall != null) {
+            currentCall.cancel();
+        }
+    }
+
+    public void refrescarFavoritos() {
+        if (localDao != null && adapter != null) {
+            Set<Integer> favs = localDao.obtenerIdsFavoritos();
+            adapter.setFavoritosIds(favs);
+        }
     }
 
     private void setupRecyclerView() {
@@ -88,22 +133,59 @@ public class CatalogoFragment extends Fragment implements ProductoAdapter.OnProd
         rvProductos.setAdapter(adapter);
     }
 
-    private void setupSearchView() {
-        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+    private void setupSearchBar() {
+        etBuscar.addTextChangedListener(new TextWatcher() {
             @Override
-            public boolean onQueryTextSubmit(String query) {
-                textoBusqueda = query != null ? query.trim() : "";
-                cargarProductos();
-                return true;
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
             }
 
             @Override
-            public boolean onQueryTextChange(String newText) {
-                textoBusqueda = newText != null ? newText.trim() : "";
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                String nuevoTexto = s != null ? s.toString().trim() : "";
+                btnLimpiarBusqueda.setVisibility(TextUtils.isEmpty(nuevoTexto) ? View.GONE : View.VISIBLE);
+
+                if (pendingSearchRunnable != null) {
+                    searchHandler.removeCallbacks(pendingSearchRunnable);
+                }
+
+                if (!nuevoTexto.equals(textoBusqueda)) {
+                    textoBusqueda = nuevoTexto;
+                    pendingSearchRunnable = CatalogoFragment.this::cargarProductos;
+                    searchHandler.postDelayed(pendingSearchRunnable, SEARCH_DEBOUNCE_MS);
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        etBuscar.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                if (pendingSearchRunnable != null) {
+                    searchHandler.removeCallbacks(pendingSearchRunnable);
+                }
+                textoBusqueda = etBuscar.getText() != null ? etBuscar.getText().toString().trim() : "";
+                ocultarTeclado(v);
                 cargarProductos();
                 return true;
             }
+            return false;
         });
+
+        btnLimpiarBusqueda.setOnClickListener(v -> {
+            etBuscar.setText("");
+            ocultarTeclado(etBuscar);
+        });
+    }
+
+    private void ocultarTeclado(View view) {
+        if (!isAdded()) return;
+        InputMethodManager imm = (InputMethodManager) requireContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (imm != null) {
+            imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
+        }
+        view.clearFocus();
     }
 
     private void setupChipGroup() {
@@ -126,22 +208,24 @@ public class CatalogoFragment extends Fragment implements ProductoAdapter.OnProd
     }
 
     private void cargarProductos() {
-        if (pbLoading != null) {
-            pbLoading.setVisibility(View.VISIBLE);
+        if (!isAdded()) return;
+
+        if (currentCall != null) {
+            currentCall.cancel();
         }
-        if (layoutEmpty != null) {
-            layoutEmpty.setVisibility(View.GONE);
-        }
+
+        pbLoading.setVisibility(View.VISIBLE);
+        layoutEmpty.setVisibility(View.GONE);
 
         String catParam = TextUtils.isEmpty(categoriaSeleccionada) ? null : categoriaSeleccionada;
         String qParam = TextUtils.isEmpty(textoBusqueda) ? null : textoBusqueda;
 
-        RetrofitClient.getApiService().getProductos(catParam, qParam).enqueue(new Callback<RespuestaProductos>() {
+        currentCall = RetrofitClient.getApiService().getProductos(catParam, qParam);
+        currentCall.enqueue(new Callback<RespuestaProductos>() {
             @Override
             public void onResponse(@NonNull Call<RespuestaProductos> call, @NonNull Response<RespuestaProductos> response) {
-                if (pbLoading != null) {
-                    pbLoading.setVisibility(View.GONE);
-                }
+                if (!isAdded()) return;
+                pbLoading.setVisibility(View.GONE);
 
                 if (response.isSuccessful() && response.body() != null) {
                     RespuestaProductos resp = response.body();
@@ -150,39 +234,77 @@ public class CatalogoFragment extends Fragment implements ProductoAdapter.OnProd
                         lista = new ArrayList<>();
                     }
                     adapter.setProductos(lista);
-                    actualizarFavoritos();
+                    refrescarFavoritos();
 
                     if (lista.isEmpty()) {
-                        if (layoutEmpty != null) layoutEmpty.setVisibility(View.VISIBLE);
+                        mostrarEstadoVacio();
                     } else {
-                        if (layoutEmpty != null) layoutEmpty.setVisibility(View.GONE);
+                        layoutEmpty.setVisibility(View.GONE);
+                        rvProductos.setVisibility(View.VISIBLE);
                     }
                 } else {
-                    mostrarError();
+                    mostrarEstadoError();
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<RespuestaProductos> call, @NonNull Throwable t) {
-                if (pbLoading != null) {
-                    pbLoading.setVisibility(View.GONE);
-                }
-                mostrarError();
+                if (call.isCanceled() || !isAdded()) return;
+                pbLoading.setVisibility(View.GONE);
+                mostrarEstadoError();
             }
         });
     }
 
-    private void actualizarFavoritos() {
-        if (localDao != null && adapter != null) {
-            Set<Integer> favs = localDao.obtenerIdsFavoritos();
-            adapter.setFavoritosIds(favs);
+    private void mostrarEstadoVacio() {
+        rvProductos.setVisibility(View.GONE);
+        layoutEmpty.setVisibility(View.VISIBLE);
+        tvEmptyTitle.setText(R.string.empty_catalogo_title);
+        tvEmptySubtitle.setText(R.string.empty_catalogo_subtitle);
+
+        if (!TextUtils.isEmpty(textoBusqueda) || !TextUtils.isEmpty(categoriaSeleccionada)) {
+            btnEmptyAction.setText(R.string.btn_limpiar_busqueda);
+            btnEmptyAction.setVisibility(View.VISIBLE);
+            btnEmptyAction.setOnClickListener(v -> {
+                etBuscar.setText("");
+                chipGroupCategorias.check(R.id.chip_todas);
+            });
+        } else {
+            btnEmptyAction.setText(R.string.btn_reintentar);
+            btnEmptyAction.setVisibility(View.VISIBLE);
+            btnEmptyAction.setOnClickListener(v -> cargarProductos());
         }
     }
 
-    private void mostrarError() {
-        if (isAdded()) {
-            Toast.makeText(requireContext(), R.string.toast_fetch_error, Toast.LENGTH_SHORT).show();
+    private void mostrarEstadoError() {
+        if (!isAdded()) return;
+        mostrarFeedback(getString(R.string.toast_fetch_error));
+        if (adapter.getItemCount() == 0) {
+            rvProductos.setVisibility(View.GONE);
+            layoutEmpty.setVisibility(View.VISIBLE);
+            tvEmptyTitle.setText(R.string.toast_fetch_error);
+            tvEmptySubtitle.setText(R.string.error_catalogo_subtitle);
+            btnEmptyAction.setText(R.string.btn_reintentar);
+            btnEmptyAction.setVisibility(View.VISIBLE);
+            btnEmptyAction.setOnClickListener(v -> cargarProductos());
         }
+    }
+
+    private void mostrarFeedback(String mensaje) {
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity()).mostrarSnackbar(mensaje);
+        } else if (isAdded()) {
+            Toast.makeText(requireContext(), mensaje, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    public void onProductoClick(Producto producto) {
+        if (producto == null || !isAdded()) return;
+        boolean esFav = localDao != null && localDao.esFavorito(producto.getId());
+        DetalleProductoBottomSheetDialog dialog = DetalleProductoBottomSheetDialog.newInstance(producto, esFav);
+        dialog.setListener(this);
+        dialog.show(getChildFragmentManager(), "DetalleProductoDialog");
     }
 
     @Override
@@ -190,11 +312,8 @@ public class CatalogoFragment extends Fragment implements ProductoAdapter.OnProd
         if (producto == null || cantidad <= 0) return;
 
         localDao.agregarOActualizarCarrito(producto, cantidad);
-        Toast.makeText(requireContext(),
-                getString(R.string.toast_added_to_cart, producto.getNombre(), cantidad),
-                Toast.LENGTH_SHORT).show();
+        mostrarFeedback(getString(R.string.toast_added_to_cart, producto.getNombre(), cantidad));
 
-        // Actualizar Badge en MainActivity
         if (getActivity() instanceof MainActivity) {
             ((MainActivity) getActivity()).actualizarBadgeCarrito();
         }
@@ -205,9 +324,19 @@ public class CatalogoFragment extends Fragment implements ProductoAdapter.OnProd
         if (producto == null) return;
 
         boolean ahoraEsFav = localDao.toggleFavorito(producto);
-        actualizarFavoritos();
+        refrescarFavoritos();
 
         String msg = ahoraEsFav ? getString(R.string.toast_added_to_fav) : getString(R.string.toast_removed_from_fav);
-        Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show();
+        mostrarFeedback(msg);
+    }
+
+    @Override
+    public void onDetalleAddToCart(Producto producto, int cantidad) {
+        onAddToCart(producto, cantidad);
+    }
+
+    @Override
+    public void onDetalleToggleFavorite(Producto producto) {
+        onFavoriteToggle(producto);
     }
 }

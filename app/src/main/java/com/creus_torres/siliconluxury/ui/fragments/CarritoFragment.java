@@ -40,10 +40,13 @@ public class CarritoFragment extends Fragment implements CarritoAdapter.OnCarrit
 
     private RecyclerView rvCarrito;
     private View layoutEmpty;
+    private View panelCheckout;
+    private TextView tvSubtitulo;
     private TextView tvBaseImponible;
     private TextView tvIvaMonto;
     private TextView tvTotalPagar;
     private MaterialButton btnTramitarPedido;
+    private MaterialButton btnExplorarCatalogo;
 
     private CarritoAdapter adapter;
     private LocalDao localDao;
@@ -52,7 +55,6 @@ public class CarritoFragment extends Fragment implements CarritoAdapter.OnCarrit
     private double totalGlobal = 0.0;
 
     public CarritoFragment() {
-        // Required empty public constructor
     }
 
     @Nullable
@@ -69,22 +71,30 @@ public class CarritoFragment extends Fragment implements CarritoAdapter.OnCarrit
 
         rvCarrito = view.findViewById(R.id.rv_carrito);
         layoutEmpty = view.findViewById(R.id.layout_empty_carrito);
+        panelCheckout = view.findViewById(R.id.panel_checkout);
+        tvSubtitulo = view.findViewById(R.id.tv_carrito_subtitulo);
         tvBaseImponible = view.findViewById(R.id.tv_base_imponible);
         tvIvaMonto = view.findViewById(R.id.tv_iva_monto);
         tvTotalPagar = view.findViewById(R.id.tv_total_pagar);
         btnTramitarPedido = view.findViewById(R.id.btn_tramitar_pedido);
+        btnExplorarCatalogo = view.findViewById(R.id.btn_explorar_desde_carrito);
 
         setupRecyclerView();
 
         btnTramitarPedido.setOnClickListener(v -> mostrarDialogoConfirmacion());
+        btnExplorarCatalogo.setOnClickListener(v -> {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).navegarACatalogo();
+            }
+        });
 
-        cargarCarrito();
+        recargarCarrito();
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        cargarCarrito();
+        recargarCarrito();
     }
 
     private void setupRecyclerView() {
@@ -93,8 +103,8 @@ public class CarritoFragment extends Fragment implements CarritoAdapter.OnCarrit
         rvCarrito.setAdapter(adapter);
     }
 
-    private void cargarCarrito() {
-        if (localDao == null) return;
+    public void recargarCarrito() {
+        if (localDao == null || !isAdded()) return;
 
         itemsActuales = localDao.obtenerCarrito();
         adapter.setItems(itemsActuales);
@@ -102,17 +112,25 @@ public class CarritoFragment extends Fragment implements CarritoAdapter.OnCarrit
         if (itemsActuales.isEmpty()) {
             layoutEmpty.setVisibility(View.VISIBLE);
             rvCarrito.setVisibility(View.GONE);
+            panelCheckout.setVisibility(View.GONE);
+            tvSubtitulo.setVisibility(View.GONE);
             btnTramitarPedido.setEnabled(false);
             calcularYMostrarTotales(0.0);
         } else {
             layoutEmpty.setVisibility(View.GONE);
             rvCarrito.setVisibility(View.VISIBLE);
+            panelCheckout.setVisibility(View.VISIBLE);
             btnTramitarPedido.setEnabled(true);
 
+            int totalUnidades = 0;
             double subtotalBase = 0.0;
             for (ItemCarrito item : itemsActuales) {
                 subtotalBase += item.getSubtotal();
+                totalUnidades += item.getCantidad();
             }
+
+            tvSubtitulo.setText(getString(R.string.subtitle_carrito_items, totalUnidades));
+            tvSubtitulo.setVisibility(View.VISIBLE);
             calcularYMostrarTotales(subtotalBase);
         }
 
@@ -120,7 +138,7 @@ public class CarritoFragment extends Fragment implements CarritoAdapter.OnCarrit
     }
 
     private void calcularYMostrarTotales(double base) {
-        double iva = base * 0.10; // IVA (10%)
+        double iva = base * 0.10;
         totalGlobal = base + iva;
 
         tvBaseImponible.setText(String.format(Locale.GERMANY, "%,.2f €", base));
@@ -134,24 +152,32 @@ public class CarritoFragment extends Fragment implements CarritoAdapter.OnCarrit
         }
     }
 
+    private void mostrarFeedback(String mensaje) {
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity()).mostrarSnackbar(mensaje);
+        } else if (isAdded()) {
+            Toast.makeText(requireContext(), mensaje, Toast.LENGTH_SHORT).show();
+        }
+    }
+
     @Override
     public void onQuantityChange(ItemCarrito item, int nuevaCantidad) {
         if (item == null) return;
         localDao.actualizarCantidad(item.getProductoId(), nuevaCantidad);
-        cargarCarrito();
+        recargarCarrito();
     }
 
     @Override
     public void onDeleteItem(ItemCarrito item) {
         if (item == null) return;
         localDao.eliminarDelCarrito(item.getProductoId());
-        Toast.makeText(requireContext(), R.string.toast_removed_from_cart, Toast.LENGTH_SHORT).show();
-        cargarCarrito();
+        mostrarFeedback(getString(R.string.toast_removed_from_cart));
+        recargarCarrito();
     }
 
     private void mostrarDialogoConfirmacion() {
         if (itemsActuales.isEmpty()) {
-            Toast.makeText(requireContext(), R.string.toast_cart_empty, Toast.LENGTH_SHORT).show();
+            mostrarFeedback(getString(R.string.toast_cart_empty));
             return;
         }
 
@@ -215,29 +241,27 @@ public class CarritoFragment extends Fragment implements CarritoAdapter.OnCarrit
         RetrofitClient.getApiService().crearPedido(request).enqueue(new Callback<RespuestaPedido>() {
             @Override
             public void onResponse(@NonNull Call<RespuestaPedido> call, @NonNull Response<RespuestaPedido> response) {
+                if (!isAdded()) return;
                 btnTramitarPedido.setEnabled(true);
                 if (response.isSuccessful() && response.body() != null) {
                     RespuestaPedido resp = response.body();
                     if ("ok".equalsIgnoreCase(resp.getEstado()) || resp.getPedidoId() > 0) {
                         localDao.vaciarCarrito();
-                        cargarCarrito();
-                        Toast.makeText(requireContext(),
-                                getString(R.string.toast_order_success, resp.getPedidoId()),
-                                Toast.LENGTH_LONG).show();
+                        recargarCarrito();
+                        mostrarFeedback(getString(R.string.toast_order_success, resp.getPedidoId()));
                     } else {
-                        Toast.makeText(requireContext(),
-                                resp.getMensaje() != null ? resp.getMensaje() : getString(R.string.toast_order_error),
-                                Toast.LENGTH_SHORT).show();
+                        mostrarFeedback(resp.getMensaje() != null ? resp.getMensaje() : getString(R.string.toast_order_error));
                     }
                 } else {
-                    Toast.makeText(requireContext(), R.string.toast_order_error, Toast.LENGTH_SHORT).show();
+                    mostrarFeedback(getString(R.string.toast_order_error));
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<RespuestaPedido> call, @NonNull Throwable t) {
+                if (!isAdded()) return;
                 btnTramitarPedido.setEnabled(true);
-                Toast.makeText(requireContext(), R.string.toast_order_error, Toast.LENGTH_SHORT).show();
+                mostrarFeedback(getString(R.string.toast_order_error));
             }
         });
     }

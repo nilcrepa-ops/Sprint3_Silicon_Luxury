@@ -87,8 +87,8 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.CarritoV
             tvNombre.setText(item.getNombre());
             tvCantidad.setText(String.valueOf(item.getCantidad()));
 
-            String precioUnitStr = String.format(Locale.GERMANY, "Unitario: %,.2f €", item.getPrecio());
-            tvPrecioUnitario.setText(precioUnitStr);
+            String precioStr = String.format(Locale.GERMANY, "%,.2f €", item.getPrecio());
+            tvPrecioUnitario.setText(context.getString(R.string.unit_price_format, precioStr));
 
             String subtotalStr = String.format(Locale.GERMANY, "%,.2f €", item.getSubtotal());
             tvSubtotal.setText(subtotalStr);

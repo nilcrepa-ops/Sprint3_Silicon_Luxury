@@ -21,11 +21,15 @@ import java.util.Locale;
 
 public class DetallePedidoBottomSheetDialog extends BottomSheetDialogFragment {
 
+    private static final String ARG_PEDIDO = "arg_pedido";
+
     private Pedido pedido;
 
     public static DetallePedidoBottomSheetDialog newInstance(Pedido pedido) {
         DetallePedidoBottomSheetDialog fragment = new DetallePedidoBottomSheetDialog();
-        fragment.pedido = pedido;
+        Bundle args = new Bundle();
+        args.putSerializable(ARG_PEDIDO, pedido);
+        fragment.setArguments(args);
         return fragment;
     }
 
@@ -38,6 +42,10 @@ public class DetallePedidoBottomSheetDialog extends BottomSheetDialogFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        if (getArguments() != null) {
+            pedido = (Pedido) getArguments().getSerializable(ARG_PEDIDO);
+        }
 
         if (pedido == null) {
             dismiss();

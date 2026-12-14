@@ -4,51 +4,68 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginVertical="6dp"
+    android:layout_marginVertical="5dp"
+    android:clickable="true"
+    android:focusable="true"
     app:cardBackgroundColor="@color/surface_carbon"
-    app:cardCornerRadius="8dp"
+    app:cardCornerRadius="14dp"
     app:cardElevation="0dp"
+    app:rippleColor="@color/accent_cyan_ripple"
     app:strokeColor="@color/border_titanium"
     app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="14dp">
+        android:padding="16dp">
 
-        <!-- ID de Pedido Técnica -->
+        <!-- Badge ID de Pedido -->
         <TextView
             android:id="@+id/tv_id_pedido"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_badge"
             android:fontFamily="sans-serif-black"
-            android:letterSpacing="0.05"
-            android:textColor="@color/accent_champagne_gold"
-            android:textSize="15sp"
+            android:letterSpacing="0.04"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:textColor="@color/accent_cyan"
+            android:textSize="13sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Orden #ORD-001" />
+            tools:text="Orden #001" />
 
         <!-- Fecha del Pedido -->
         <TextView
             android:id="@+id/tv_fecha_pedido"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
             android:fontFeatureSettings="tnum"
             android:textColor="@color/text_secondary"
             android:textSize="12sp"
             app:layout_constraintBottom_toBottomOf="@id/tv_id_pedido"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/iv_chevron_pedido"
             app:layout_constraintTop_toTopOf="@id/tv_id_pedido"
             tools:text="2025-02-17 14:30" />
+
+        <ImageView
+            android:id="@+id/iv_chevron_pedido"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_chevron_right"
+            app:layout_constraintBottom_toBottomOf="@id/tv_id_pedido"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tv_id_pedido" />
 
         <View
             android:id="@+id/divider_item_pedido"
             android:layout_width="0dp"
             android:layout_height="1dp"
-            android:layout_marginVertical="8dp"
-            android:background="@color/border_titanium"
+            android:layout_marginTop="12dp"
+            android:background="@color/border_subtle"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_id_pedido" />
@@ -58,7 +75,7 @@
             android:id="@+id/lbl_cliente"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="12dp"
             android:text="@string/order_client_label"
             android:textColor="@color/text_secondary"
             android:textSize="12sp"
@@ -70,11 +87,12 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
+            android:layout_marginEnd="8dp"
             android:ellipsize="end"
             android:fontFamily="sans-serif-medium"
             android:maxLines="1"
             android:textColor="@color/text_primary"
-            android:textSize="12sp"
+            android:textSize="13sp"
             app:layout_constraintBottom_toBottomOf="@id/lbl_cliente"
             app:layout_constraintEnd_toStartOf="@id/tv_articulos_count"
             app:layout_constraintStart_toEndOf="@id/lbl_cliente"
@@ -88,9 +106,9 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_quantity_selector"
             android:fontFeatureSettings="tnum"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="2dp"
-            android:textColor="@color/text_primary"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
+            android:textColor="@color/accent_silver"
             android:textSize="11sp"
             app:layout_constraintBottom_toBottomOf="@id/lbl_cliente"
             app:layout_constraintEnd_toEndOf="parent"
@@ -102,7 +120,7 @@
             android:id="@+id/lbl_total_pedido"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="12dp"
             android:text="@string/label_total"
             android:textColor="@color/text_secondary"
             android:textSize="13sp"
@@ -115,8 +133,8 @@
             android:layout_height="wrap_content"
             android:fontFeatureSettings="tnum"
             android:fontFamily="sans-serif-black"
-            android:textColor="@color/accent_champagne_gold"
-            android:textSize="16sp"
+            android:textColor="@color/accent_cyan"
+            android:textSize="18sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="@id/lbl_total_pedido"
             app:layout_constraintEnd_toEndOf="parent"

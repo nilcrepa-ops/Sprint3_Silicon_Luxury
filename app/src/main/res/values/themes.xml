@@ -1,9 +1,94 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.SiliconLuxury" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <!-- Base application theme exclusive Dark Mode (Material Design 3) -->
+    <style name="Base.Theme.SiliconLuxury" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent_champagne_gold</item>
+        <item name="colorOnPrimary">@color/text_on_gold</item>
+        <item name="colorPrimaryContainer">@color/surface_elevated</item>
+        <item name="colorOnPrimaryContainer">@color/accent_champagne_gold</item>
+
+        <item name="colorSecondary">@color/accent_emerald_pcb</item>
+        <item name="colorOnSecondary">@color/bg_obsidian</item>
+
+        <item name="colorError">@color/accent_crimson</item>
+
+        <item name="android:colorBackground">@color/bg_obsidian</item>
+        <item name="colorSurface">@color/surface_carbon</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/surface_elevated</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+
+        <item name="android:statusBarColor">@color/bg_obsidian</item>
+        <item name="android:navigationBarColor">@color/surface_carbon</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <!-- Material Components styling override -->
+        <item name="materialCardViewStyle">@style/Widget.SiliconLuxury.CardView</item>
+        <item name="materialButtonStyle">@style/Widget.SiliconLuxury.Button.Gold</item>
+        <item name="chipStyle">@style/Widget.SiliconLuxury.Chip</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.SiliconLuxury.BottomSheetDialog</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.SiliconLuxury.MaterialAlertDialog</item>
     </style>
 
     <style name="Theme.SiliconLuxury" parent="Base.Theme.SiliconLuxury" />
+
+    <!-- Estilos específicos de componentes SiliconLuxury -->
+    <style name="Widget.SiliconLuxury.CardView" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/surface_carbon</item>
+        <item name="strokeColor">@color/border_titanium</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardCornerRadius">8dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <style name="Widget.SiliconLuxury.Button.Gold" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/accent_champagne_gold</item>
+        <item name="android:textColor">@color/text_on_gold</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">4dp</item>
+        <item name="rippleColor">@color/gold_ripple</item>
+    </style>
+
+    <style name="Widget.SiliconLuxury.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/border_titanium</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="cornerRadius">4dp</item>
+    </style>
+
+    <style name="Widget.SiliconLuxury.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@drawable/bg_chip_state</item>
+        <item name="android:textColor">@drawable/bg_chip_text_color</item>
+        <item name="chipStrokeColor">@null</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipCornerRadius">6dp</item>
+        <item name="chipIconVisible">false</item>
+        <item name="checkedIconVisible">false</item>
+    </style>
+
+    <style name="ThemeOverlay.SiliconLuxury.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.SiliconLuxury.BottomSheet</item>
+    </style>
+
+    <style name="Widget.SiliconLuxury.BottomSheet" parent="Widget.Material3.BottomSheet">
+        <item name="backgroundTint">@color/surface_elevated</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.SiliconLuxury.BottomSheet</item>
+    </style>
+
+    <style name="ShapeAppearance.SiliconLuxury.BottomSheet" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerSizeTopLeft">12dp</item>
+        <item name="cornerSizeTopRight">12dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="ThemeOverlay.SiliconLuxury.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/surface_elevated</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.SiliconLuxury.Dialog</item>
+    </style>
+
+    <style name="ShapeAppearance.SiliconLuxury.Dialog" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">8dp</item>
+    </style>
 </resources>

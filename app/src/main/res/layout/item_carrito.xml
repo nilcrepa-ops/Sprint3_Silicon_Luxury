@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="4dp"
+    app:cardBackgroundColor="@color/surface_carbon"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/border_titanium"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp">
+
+        <!-- Miniatura del Producto -->
+        <ImageView
+            android:id="@+id/iv_item_carrito"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@color/surface_elevated"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_image_placeholder" />
+
+        <!-- Nombre del Producto -->
+        <TextView
+            android:id="@+id/tv_nombre_item_carrito"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="2"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/btn_eliminar_item_carrito"
+            app:layout_constraintStart_toEndOf="@id/iv_item_carrito"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="AMD EPYC 9654 96-Core Server Processor" />
+
+        <!-- Botón Eliminar del Carrito -->
+        <ImageButton
+            android:id="@+id/btn_eliminar_item_carrito"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@null"
+            android:padding="4dp"
+            android:src="@drawable/ic_delete"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Precio Unitario -->
+        <TextView
+            android:id="@+id/tv_precio_unitario_carrito"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="2dp"
+            android:fontFeatureSettings="tnum"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp"
+            app:layout_constraintStart_toEndOf="@id/iv_item_carrito"
+            app:layout_constraintTop_toBottomOf="@id/tv_nombre_item_carrito"
+            tools:text="Unitario: 11.800,00 €" />
+
+        <!-- Controles de Cantidad (- / +) -->
+        <LinearLayout
+            android:id="@+id/layout_carrito_qty"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_quantity_selector"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="2dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/iv_item_carrito"
+            app:layout_constraintTop_toBottomOf="@id/tv_precio_unitario_carrito">
+
+            <ImageButton
+                android:id="@+id/btn_decrementar_item_carrito"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_remove"
+                app:tint="@color/text_primary" />
+
+            <TextView
+                android:id="@+id/tv_cantidad_item_carrito"
+                android:layout_width="20dp"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="2" />
+
+            <ImageButton
+                android:id="@+id/btn_incrementar_item_carrito"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_add"
+                app:tint="@color/text_primary" />
+        </LinearLayout>
+
+        <!-- Subtotal de Línea -->
+        <TextView
+            android:id="@+id/tv_subtotal_item_carrito"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
+            android:fontFamily="sans-serif-black"
+            android:textColor="@color/accent_champagne_gold"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/layout_carrito_qty"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/layout_carrito_qty"
+            tools:text="23.600,00 €" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

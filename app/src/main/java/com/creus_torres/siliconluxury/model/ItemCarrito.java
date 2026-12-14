@@ -1,8 +1,5 @@
 package com.creus_torres.siliconluxury.model;
 
-/**
- * Modelo que representa una línea almacenada en el carrito local SQLite.
- */
 public class ItemCarrito {
 
     private int idLocal;

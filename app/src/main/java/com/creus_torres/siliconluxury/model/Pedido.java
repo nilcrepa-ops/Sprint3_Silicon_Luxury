@@ -4,9 +4,6 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-/**
- * Modelo que representa un pedido confirmado devuelto por historial_pedidos.php.
- */
 public class Pedido {
 
     @SerializedName("id")

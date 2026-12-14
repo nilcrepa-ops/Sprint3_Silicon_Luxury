@@ -13,9 +13,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Objeto de acceso a datos (DAO) para las tablas locales carrito_local y favoritos_local.
- */
 public class LocalDao {
 
     private final FreshMarketDbHelper dbHelper;
@@ -24,9 +21,6 @@ public class LocalDao {
         this.dbHelper = new FreshMarketDbHelper(context.getApplicationContext());
     }
 
-    /**
-     * Inserta un producto en el carrito local o suma la cantidad si ya existe.
-     */
     public void agregarOActualizarCarrito(Producto producto, int cantidad) {
         if (producto == null || cantidad <= 0) {
             return;
@@ -81,9 +75,6 @@ public class LocalDao {
         return -1;
     }
 
-    /**
-     * Devuelve todos los artículos actualmente almacenados en el carrito local.
-     */
     public List<ItemCarrito> obtenerCarrito() {
         List<ItemCarrito> lista = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
@@ -128,9 +119,6 @@ public class LocalDao {
         return lista;
     }
 
-    /**
-     * Actualiza la cantidad de un producto en el carrito o lo elimina si la nueva cantidad es <= 0.
-     */
     public void actualizarCantidad(int productoId, int nuevaCantidad) {
         if (nuevaCantidad <= 0) {
             eliminarDelCarrito(productoId);
@@ -148,9 +136,6 @@ public class LocalDao {
         );
     }
 
-    /**
-     * Elimina un producto concreto del carrito local.
-     */
     public void eliminarDelCarrito(int productoId) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         db.delete(
@@ -160,17 +145,11 @@ public class LocalDao {
         );
     }
 
-    /**
-     * Elimina todos los artículos del carrito local (usado tras confirmar el pedido).
-     */
     public void vaciarCarrito() {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         db.delete(FreshMarketDbHelper.TABLE_CARRITO, null, null);
     }
 
-    /**
-     * Devuelve la suma total de unidades en el carrito para el badge del menú inferior.
-     */
     public int obtenerTotalArticulosCarrito() {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
         String sql = "SELECT COALESCE(SUM(" + FreshMarketDbHelper.COL_CARRITO_CANTIDAD + "), 0) FROM "
@@ -183,9 +162,6 @@ public class LocalDao {
         return 0;
     }
 
-    /**
-     * Comprueba si un producto está marcado como favorito en la base de datos local.
-     */
     public boolean esFavorito(int productoId) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
         String[] columns = {FreshMarketDbHelper.COL_FAV_PRODUCTO_ID};
@@ -206,9 +182,6 @@ public class LocalDao {
         }
     }
 
-    /**
-     * Devuelve el conjunto de IDs de productos marcados como favoritos.
-     */
     public Set<Integer> obtenerIdsFavoritos() {
         Set<Integer> ids = new HashSet<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
@@ -230,9 +203,6 @@ public class LocalDao {
         return ids;
     }
 
-    /**
-     * Añade o elimina un producto de favoritos y devuelve true si queda guardado como favorito.
-     */
     public boolean toggleFavorito(Producto producto) {
         if (producto == null) {
             return false;
@@ -285,9 +255,6 @@ public class LocalDao {
         }
     }
 
-    /**
-     * Devuelve la lista de productos guardados en favoritos para mostrarlos offline.
-     */
     public List<Producto> obtenerFavoritos() {
         List<Producto> favoritos = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();

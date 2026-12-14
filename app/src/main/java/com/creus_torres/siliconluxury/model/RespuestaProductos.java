@@ -4,9 +4,6 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-/**
- * Respuesta JSON del endpoint GET productos.php.
- */
 public class RespuestaProductos {
 
     @SerializedName("estado")

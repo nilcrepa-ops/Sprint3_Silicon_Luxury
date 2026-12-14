@@ -2,9 +2,6 @@ package com.creus_torres.siliconluxury.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/**
- * Respuesta JSON del endpoint POST crear_pedido.php.
- */
 public class RespuestaPedido {
 
     @SerializedName("estado")

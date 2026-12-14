@@ -4,9 +4,6 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-/**
- * Respuesta JSON del endpoint GET historial_pedidos.php.
- */
 public class RespuestaHistorial {
 
     @SerializedName("estado")

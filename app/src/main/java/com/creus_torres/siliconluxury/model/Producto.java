@@ -2,9 +2,6 @@ package com.creus_torres.siliconluxury.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/**
- * Modelo que representa un producto del catálogo de SiliconLuxury.
- */
 public class Producto {
 
     @SerializedName("id")
